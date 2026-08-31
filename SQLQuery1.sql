@@ -1,0 +1,79 @@
+CREATE DATABASE UNIVERSITY
+GO
+
+USE UNIVERSITY
+GO
+
+--CONSTRAINS - შეზღუდვები
+
+DROP TABLE STUDENTS
+
+CREATE TABLE STUDENTS 
+(
+	ID INT PRIMARY KEY IDENTITY(1,1),
+	FirstName NVARCHAR(50) NOT NULL,
+	Email VARCHAR(255) NOT NULL UNIQUE,
+	Age INT NOT NULL CHECK(AGE BETWEEN 18 AND 100),
+	GPA DECIMAL(3, 2) CHECK(GPA BETWEEN 0.00 AND 4.00), --პირველი ციფრი ნიშნავს რამდენი ციფრისაგან შედგება ჯამში, მეორე კი წერტილის შემდეგ რამდენი დაიწერება.
+	IsActive BIT DEFAULT(1),
+	RegisteredAt DATETIME2 DEFAULT(SYSDATETIME()),
+)
+
+GO
+
+
+
+
+
+ALTER TABLE STUDENTS
+ADD PhoneNumber VARCHAR(20) NULL
+
+
+DELETE FROM STUDENTS
+
+UPDATE STUDENTS
+SET GPA = 3.75
+WHERE FirstName = N'გოჩა'
+
+UPDATE STUDENTS
+SET IsActive = 0
+WHERE ID = 2
+
+
+SELECT * FROM STUDENTS
+
+ALTER TABLE STUDENTS
+--ADD DepartmentID INT NULL
+ADD CONSTRAINT FK_STUDENTS_FACULTY FOREIGN KEY (DepartmentID) REFERENCES FACULTY(DepartmentID)
+
+
+CREATE TABLE FACULTY 
+(
+	DepartmentID INT PRIMARY KEY IDENTITY(1,1),
+	DepartmentName NVARCHAR(100) NOT NULL UNIQUE,
+)
+
+SELECT * FROM FACULTY
+
+INSERT INTO FACULTY
+(
+	DepartmentName
+)
+VALUES
+(N'ინფორმატიკის ფაკულტეტი'),
+(N'მათემატიკის ფაკულტეტი'),
+(N'ფიზიკის ფაკულტეტი')
+
+INSERT INTO STUDENTS
+(
+	FirstName,
+	Email,
+	Age,
+	GPA,
+	PhoneNumber,
+	DepartmentID
+)
+VALUES
+(N'გოჩა12', 'GOCHA1@GMAIL12.COM', 30, 3.45, '555-1234', 1),
+(N'ნიკა12', 'NIKA1@GMAIL12.COM', 25, 2.75, '555-5678', 2),
+(N'თორნიკე12', 'THORNIKE1@GMAIL12.COM', 28, 3.25, '555-9012', 3)
